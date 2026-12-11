@@ -1,0 +1,219 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR glpi-singlesignon Development Team
+# This file is distributed under the same license as the singlesignon package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: singlesignon\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-02-04 20:31+0000\n"
+"PO-Revision-Date: 2026-12-11 20:00+0300\n"
+"Last-Translator: saginsa\n"
+"Language-Team: Russian\n"
+"Language: ru_RU\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: setup.php:33
+#, php-format
+msgid "Please, rename the plugin folder \"%s\" to \"singlesignon\""
+msgstr "Переименуйте каталог плагина \"%s\" в \"singlesignon\""
+
+#: setup.php:67 front/provider.form.php:86 front/provider.form.php:88
+#: front/provider.php:33 front/provider.php:35 inc/preference.class.php:89
+#: inc/provider.class.php:84
+msgid "Single Sign-on"
+msgstr "Единый вход (SSO)"
+
+#: setup.php:84
+msgid "This plugin requires GLPI >= 0.85"
+msgstr "Плагину нужен GLPI >= 0.85"
+
+#: front/callback.php:40
+msgid "Provider not defined."
+msgstr "Провайдер не указан."
+
+#: front/callback.php:46
+msgid "Provider not found."
+msgstr "Провайдер не найден."
+
+#: front/callback.php:50
+msgid "Provider not active."
+msgstr "Провайдер выключен."
+
+#: front/callback.php:108
+msgid "Automatic redirection, else click"
+msgstr "Автоматический переход, или нажмите здесь"
+
+#: inc/preference.class.php:172 inc/provider.class.php:77
+msgid "Single Sign-on Provider"
+msgstr "Провайдер единого входа"
+
+#: inc/preference.class.php:197
+msgid "Linked accounts"
+msgstr "Связанные учётные записи"
+
+#: inc/provider.class.php:126
+msgid "JSON SSO provider representation"
+msgstr "Провайдер SSO в виде JSON"
+
+#: inc/provider.class.php:127
+msgid "Copy provider information"
+msgstr "Скопировать данные провайдера"
+
+#: inc/provider.class.php:158
+msgid "SSO Type"
+msgstr "Тип SSO"
+
+#: inc/provider.class.php:166 inc/provider.class.php:509
+msgid "Client ID"
+msgstr "ID клиента"
+
+#: inc/provider.class.php:168 inc/provider.class.php:517
+msgid "Client Secret"
+msgstr "Секрет клиента"
+
+#: inc/provider.class.php:179 inc/provider.class.php:525
+msgid "Scope"
+msgstr "Области (scope)"
+
+#: inc/provider.class.php:181 inc/provider.class.php:533
+msgid "Extra Options"
+msgstr "Дополнительные параметры"
+
+#: inc/provider.class.php:183
+#, php-format
+msgid ""
+"Allows you to specify custom parameters for the SSO provider %1$s. Example: "
+"%2$s to force login or %3$s to force account selection (supported URL "
+"settings may vary by provider). You can specify additional parameters with "
+"the \"&\" delimiter."
+msgstr "Дополнительные параметры для адреса %1$s провайдера SSO. Например, %2$s — всегда спрашивать вход, %3$s — выбор учётной записи (поддержка зависит от провайдера). Несколько параметров разделяются знаком \"&\"."
+
+#: inc/provider.class.php:183 inc/provider.class.php:190
+#: inc/provider.class.php:541
+msgid "Authorize URL"
+msgstr "Адрес авторизации (Authorize URL)"
+
+#: inc/provider.class.php:195 inc/provider.class.php:549
+msgid "Access Token URL"
+msgstr "Адрес получения токена (Token URL)"
+
+#: inc/provider.class.php:200 inc/provider.class.php:557
+msgid "Resource Owner Details URL"
+msgstr "Адрес данных пользователя (UserInfo URL)"
+
+#: inc/provider.class.php:205
+msgid "IsDefault"
+msgstr "Автопереход (по умолчанию)"
+
+#: inc/provider.class.php:207
+msgid "PopupAuth"
+msgstr "Вход во всплывающем окне"
+
+#: inc/provider.class.php:213
+msgid "SplitDomain"
+msgstr "Отрезать домен"
+
+#: inc/provider.class.php:217
+msgid "AuthorizedDomains"
+msgstr "Разрешённые домены"
+
+#: inc/provider.class.php:219
+msgid ""
+"Provide a list of domains allowed to log in through this provider (separated "
+"by commas, no spaces) (optional)."
+msgstr "Домены, которым разрешён вход через этого провайдера, через запятую без пробелов (необязательно)."
+
+#: inc/provider.class.php:225
+msgid "Use Email as Login"
+msgstr "Почта как логин"
+
+#: inc/provider.class.php:228
+msgid "Split Name"
+msgstr "Разделять имя и фамилию"
+
+#: inc/provider.class.php:316
+msgid "Callback URL"
+msgstr "Адрес возврата (Callback URL)"
+
+#: inc/provider.class.php:320
+msgid "Test Single Sign-on"
+msgstr "Проверить единый вход"
+
+#: inc/provider.class.php:379
+msgid "A Name is required"
+msgstr "Нужно указать название"
+
+#: inc/provider.class.php:385
+#, php-format
+msgid "The \"%s\" is a Invalid type"
+msgstr "Недопустимый тип \"%s\""
+
+#: inc/provider.class.php:389
+msgid "A Client ID is required"
+msgstr "Нужно указать ID клиента"
+
+#: inc/provider.class.php:393
+msgid "A Client Secret is required"
+msgstr "Нужно указать секрет клиента"
+
+#: inc/provider.class.php:398
+msgid "An Authorize URL is required"
+msgstr "Нужно указать адрес авторизации"
+
+#: inc/provider.class.php:400
+msgid "The Authorize URL is invalid"
+msgstr "Неверный адрес авторизации"
+
+#: inc/provider.class.php:404
+msgid "An Access Token URL is required"
+msgstr "Нужно указать адрес получения токена"
+
+#: inc/provider.class.php:406
+msgid "The Access Token URL is invalid"
+msgstr "Неверный адрес получения токена"
+
+#: inc/provider.class.php:410
+msgid "A Resource Owner Details URL is required"
+msgstr "Нужно указать адрес данных пользователя"
+
+#: inc/provider.class.php:412
+msgid "The Resource Owner Details URL is invalid"
+msgstr "Неверный адрес данных пользователя"
+
+#: inc/provider.class.php:634
+msgid "Generic"
+msgstr "Универсальный (OAuth2/OIDC)"
+
+#: inc/provider.class.php:635
+msgid "Azure"
+msgstr ""
+
+#: inc/provider.class.php:636
+msgid "Facebook"
+msgstr ""
+
+#: inc/provider.class.php:637
+msgid "GitHub"
+msgstr ""
+
+#: inc/provider.class.php:638
+msgid "Google"
+msgstr ""
+
+#: inc/provider.class.php:639
+msgid "Instagram"
+msgstr ""
+
+#: inc/provider.class.php:640
+msgid "LinkdeIn"
+msgstr ""
+
+#: inc/toolbox.class.php:195
+#, php-format
+msgid "Login with %s"
+msgstr "Войти через %s"
