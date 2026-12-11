@@ -29,6 +29,9 @@ class PluginSinglesignonProvider extends CommonDBTM {
 
    // From CommonDBTM
    public $dohistory = true;
+
+   /** Login name resolved from the IdP response by findUser() */
+   public $sso_login = null;
    static $rightname = 'config';
 
    /**
@@ -1233,6 +1236,8 @@ class PluginSinglesignonProvider extends CommonDBTM {
          }
       }
 
+      $this->sso_login = $login;
+
       if ($login && $user->getFromDBbyName($login)) {
          return $user;
       }
@@ -1291,7 +1296,9 @@ class PluginSinglesignonProvider extends CommonDBTM {
       }
 
       // If the user does not exist in the database and the provider is generic (Ex: azure ad without common tenant)
-      if (static::getClientType() == "generic" && !$bOk) {
+      // With LDAP configured, do not create a local user here -
+      // login() goes through GLPI external auth, which imports the user from LDAP.
+      if (static::getClientType() == "generic" && !$bOk && countElementsInTable('glpi_authldaps', ['is_active' => 1]) == 0) {
          try {
             // Generates an api token and a personal token... probably not necessary
             $tokenAPI = base_convert(hash('sha256', time() . mt_rand()), 16, 36);
@@ -1376,45 +1383,49 @@ class PluginSinglesignonProvider extends CommonDBTM {
    }
 
    public function login() {
-      $user = $this->findUser();
+      /** @var array $CFG_GLPI */
+      /** @var DBmysql $DB */
+      global $CFG_GLPI, $DB;
 
-      if (!$user) {
+      $user = $this->findUser();
+      $login = $user ? $user->fields['name'] : $this->sso_login;
+
+      if (empty($login) || !is_string($login)) {
          return false;
       }
 
-      $this->syncOAuthPhoto($user);
+      if ($user) {
+         $this->syncOAuthPhoto($user);
+      }
 
-      // Create fake auth
-      // phpcs:disable
-      /* $auth = new Auth();
-      $auth->user = $user;
-      $auth->auth_succeded = true;
-      $auth->extauth = 1;
-      $auth->user_present = 1;
-      $auth->user->fields['authtype'] = Auth::DB_GLPI;
+      // Approach of plugin 2.x performGlpiLogin: log in through GLPI
+      // "external authentication" for this request only, in memory. The password is
+      // not checked, so LDAP users work too; GLPI refreshes/imports the user from LDAP
+      // with the same filter as the regular LDAP login. The former code set a temporary
+      // local password, which fails for LDAP accounts (password is checked in LDAP).
+      $original_ssovariables_id = $CFG_GLPI['ssovariables_id'] ?? 0;
+      $sso_variable = '';
+      foreach ($DB->request(['FROM' => 'glpi_ssovariables', 'ORDER' => 'id ASC', 'LIMIT' => 1]) as $row) {
+         $CFG_GLPI['ssovariables_id'] = (int) $row['id'];
+         $sso_variable = $row['name'];
+      }
+      if ($sso_variable === '') {
+         return false;
+      }
+      $_SERVER[$sso_variable] = $login;
 
-      Session::init($auth);
+      try {
+         $auth = new Auth();
+         $result = $auth->login($login, '', false);
+      } finally {
+         // GLPI re-checks this key against $_SERVER on every request (Session::checkValidSessionId);
+         // the variable exists only during this request, so drop it or the session is invalidated.
+         unset($_SESSION['glpi_remote_user']);
+         $CFG_GLPI['ssovariables_id'] = $original_ssovariables_id;
+         unset($_SERVER[$sso_variable]);
+      }
 
-      // Return false if the profile is not defined in Session::init($auth)
-      return $auth->auth_succeded; */
-      // phpcs:enable
-
-      global $DB;
-
-      $userId = $user->fields['id'];
-
-      // Set a random password for the current user
-      $tempPassword = bin2hex(random_bytes(64));
-      $DB->update('glpi_users', ['password' => Auth::getPasswordHash($tempPassword)], ['id' => $userId]);
-
-      // Log-in using the generated password as if you were logging in using the login form
-      $auth = new Auth();
-      $authResult = $auth->login($user->fields['name'], $tempPassword);
-
-      // Rollback password change
-      $DB->update('glpi_users', ['password' => $user->fields['password']], ['id' => $userId]);
-
-      return $authResult;
+      return $result;
    }
 
    public function linkUser($user_id) {
