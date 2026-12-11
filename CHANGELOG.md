@@ -4,6 +4,16 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [v1.4.1] - 2026-12-11
+Unofficial maintenance release for **GLPI 10** (upstream 1.5+/2.x support GLPI 11+ only).
+### :bug: Bug Fixes
+- Users imported from LDAP could not log in ("User not authorized to connect in GLPI", #119, #146): login now goes through GLPI external authentication for the current request instead of a temporary local password.
+- Session was dropped right after a successful login (`glpi_remote_user` left in the session).
+- After login the user was sent to a page from an earlier attempt (stale `redirect` kept in the session).
+- With an active LDAP directory the Generic provider no longer creates a local duplicate of an unknown user; GLPI imports the user from LDAP (#130).
+### :globe_with_meridians: Translations
+- Russian (ru_RU).
+
 ## [v1.4.0] - 2025-02-04
 ### :sparkles: New Features
 - [`4901caf`](https://github.com/edgardmessias/glpi-singlesignon/commit/4901cafe3c5d3eb0f7f41e93bff4a50912c166ae) - Added es_ES translation *(commit by [@edgardmessias](https://github.com/edgardmessias))*

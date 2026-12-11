@@ -1,5 +1,25 @@
 # Single Sign-On for GLPI
 
+> **This is a GLPI 10 maintenance fork** (branch [`glpi10`](https://github.com/saginsa/glpi-singlesignon/tree/glpi10), releases `1.4.x`).
+> The upstream project [edgardmessias/glpi-singlesignon](https://github.com/edgardmessias/glpi-singlesignon) supports GLPI 11+ only (1.5+/2.x);
+> its last release for GLPI 10, 1.4.0, does not let LDAP users log in. If you run GLPI 11 or newer, use upstream.
+>
+> **1.4.1 fixes** (see [CHANGELOG](CHANGELOG.md)): login of users imported from LDAP, session lost right after login,
+> redirect to a stale page after login, local duplicates of LDAP users; adds a Russian translation.
+>
+> **Login page modes.** With *IsDefault* = No the login page shows a "Login with &lt;provider&gt;" button under the
+> regular form. With *IsDefault* = Yes the login page redirects straight to the provider; the regular GLPI form stays
+> available at `https://<glpi>/index.php?noAUTO=1` (also use it in scripts that log in through the web form).
+>
+> **Keycloak / OpenID Connect** (provider type *Generic*): Authorize URL `https://<kc>/realms/<realm>/protocol/openid-connect/auth`,
+> Access Token URL `…/token`, Resource Owner Details URL `…/userinfo`, scope `openid profile email`.
+> The plugin takes the login from the `username` claim (not `preferred_username`): add a *User Property* mapper
+> `username` → claim `username` (userinfo) to the client, or enable *Use Email as Login*.
+>
+> **Upgrade from 1.4.0:** replace the files in `plugins/singlesignon`, then in *Setup > Plugins* update and enable the
+> plugin (or `bin/console plugin:install singlesignon && bin/console plugin:activate singlesignon`). Providers are kept.
+
+
 ![Lint](https://github.com/edgardmessias/glpi-singlesignon/workflows/Lint/badge.svg)
 [![CodeFactor](https://www.codefactor.io/repository/github/edgardmessias/glpi-singlesignon/badge)](https://www.codefactor.io/repository/github/edgardmessias/glpi-singlesignon)
 [![Total Downloads](https://img.shields.io/github/downloads/edgardmessias/glpi-singlesignon/total.svg)](https://github.com/edgardmessias/glpi-singlesignon/releases)
