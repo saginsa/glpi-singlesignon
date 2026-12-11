@@ -38,6 +38,12 @@ function plugin_singlesignon_display_login() {
 
    $html = [];
 
+   // A login page without ?redirect= must not reuse a target left in the session
+   // by an earlier attempt (it is never cleared otherwise, and was sent after login).
+   if (!isset($_REQUEST['redirect'])) {
+      unset($_SESSION['redirect']);
+   }
+
    foreach ($rows as $row) {
       $query = [];
 

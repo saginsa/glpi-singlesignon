@@ -953,6 +953,8 @@ class PluginSinglesignonProvider extends CommonDBTM {
          $state = Session::getNewCSRFToken();
          if (isset($_SESSION['redirect'])) {
             $state .= "&redirect=" . $_SESSION['redirect'];
+            // The target travels in state now; use it once
+            unset($_SESSION['redirect']);
          }
          $params = [
             'client_id' => $this->getClientId(),
